@@ -2,7 +2,7 @@
 html {
     scroll-behavior: smooth;
     box-sizing: border-box;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 *, *::before, *::after {
@@ -13,7 +13,7 @@ html {
 body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #ffffff;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
@@ -122,7 +122,7 @@ img {
     font-weight: bold;
 }
 
-/* Navbar y Menú */
+/* Navbar y Menú fijo al navegar */
 nav,
 .navbar {
     display: flex;
@@ -135,6 +135,8 @@ nav,
     color: #ffffff;
     position: sticky;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     width: 100%;
@@ -186,10 +188,16 @@ nav h1,
 }
 
 .navbar .btn-login-deo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 15px;
     background-color: #bc955c;
     color: #ffffff;
-    padding: 6px 12px;
-    border-radius: 6px;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -242,8 +250,10 @@ nav h1,
     }
 
     .navbar .btn-login-deo {
-        display: block;
         width: 100%;
+        height: auto;
+        padding: 10px 14px;
+        border-radius: 6px;
         text-align: center;
     }
 }
@@ -256,6 +266,11 @@ section {
     background: #ffffff;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+section[id],
+header[id] {
+    scroll-margin-top: 82px;
 }
 
 section h2 {
@@ -2927,7 +2942,9 @@ section#directivos h2 {
 }
 
 .invitacion-docente-section {
-    padding: 15px 0 10px 0;
+    padding: 36px 0 18px 0;
+    margin-top: 24px;
+    border-top: 1px solid #e2d7d9;
     background-color: #fcf9f9;
 }
 
@@ -2967,7 +2984,8 @@ section#directivos h2 {
 }
 
 .bolsa-trabajo-section {
-    padding: 15px 0 30px 0;
+    padding: 22px 0 56px 0;
+    margin-bottom: 24px;
     background-color: #fcf9f9;
 }
 
@@ -2980,13 +2998,15 @@ section#directivos h2 {
 }
 
 .bolsa-trabajo-card {
+    margin-top: 14px;
     background-color: #ffffff;
     border: 1px solid #e2d7d9;
     border-top: 4px solid #691c32;
-    border-radius: 10px;
-    padding: 26px 20px;
+    border-radius: 12px;
+    padding: 30px 24px;
     max-width: 800px;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
     text-align: center;
     box-shadow: 0 3px 12px rgba(105, 28, 50, 0.05);
 }
@@ -3011,35 +3031,18 @@ section#directivos h2 {
 }
 
 @media (max-width: 768px) {
+    .invitacion-docente-section {
+        padding: 28px 0 14px 0;
+        margin-top: 18px;
+    }
+
+    .bolsa-trabajo-section {
+        padding: 18px 0 44px 0;
+        margin-bottom: 18px;
+    }
+
     .invitacion-docente-card,
     .bolsa-trabajo-card {
-        padding: 16px 14px;
-    }
-}
-.navbar .btn-login-deo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border-radius: 50%;
-    font-size: 15px;
-    background-color: #bc955c;
-    color: #ffffff;
-    font-weight: 700;
-}
-
-.navbar .btn-login-deo:hover {
-    background-color: #a37f48;
-    color: #ffffff;
-}
-
-@media (max-width: 900px) {
-    .navbar .btn-login-deo {
-        width: 100%;
-        height: auto;
-        padding: 10px 14px;
-        border-radius: 6px;
+        padding: 18px 14px;
     }
 }
