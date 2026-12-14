@@ -2,27 +2,26 @@ let currentSlideIndex = 0;
 const slides = document.querySelectorAll('.banner-slide');
 
 function showSlide(index) {
-  if (slides.length === 0) return;
-  
-  slides.forEach(slide => slide.classList.remove('active'));
-  
-  if (index >= slides.length) currentSlideIndex = 0;
-  else if (index < 0) currentSlideIndex = slides.length - 1;
-  else currentSlideIndex = index;
-  
-  slides[currentSlideIndex].classList.add('active');
+    if (slides.length === 0) return;
+
+    slides.forEach(slide => slide.classList.remove('active'));
+
+    if (index >= slides.length) currentSlideIndex = 0;
+    else if (index < 0) currentSlideIndex = slides.length - 1;
+    else currentSlideIndex = index;
+
+    slides[currentSlideIndex].classList.add('active');
 }
 
 function moveBannerSlide(step) {
-  showSlide(currentSlideIndex + step);
+    showSlide(currentSlideIndex + step);
 }
 
-// Rotación automática cada 6 segundos
-setInterval(() => {
-  moveBannerSlide(1);
-}, 6000);
-
-
+if (slides.length > 1) {
+    setInterval(() => {
+        moveBannerSlide(1);
+    }, 6000);
+}
 
 document.addEventListener("DOMContentLoaded", function () {
     // 1. Elementos de Navegación
@@ -32,7 +31,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const dropdownMenu = document.querySelector('.dropdown-menu');
     const btnIrArriba = document.getElementById('btn-ir-arriba');
 
-    // Manejo del menú hamburguesa
     if (menuToggle && menu) {
         menuToggle.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -40,7 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Manejo del submenú desplegable
     if (dropdownToggle && dropdownMenu) {
         dropdownToggle.addEventListener('click', (e) => {
             e.preventDefault();
@@ -49,7 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Cerrar desplegables al hacer clic fuera
     document.addEventListener('click', (e) => {
         if (menu && menu.classList.contains('active') && !menu.contains(e.target) && e.target !== menuToggle) {
             menu.classList.remove('active');
@@ -59,7 +55,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Desplazamiento suave para todos los enlaces del menú
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -75,24 +70,26 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 2. Lógica de Modales
+    // 2. Lógica de Modales (Servicio Social si existe)
     const modalSS = document.getElementById('modal-servicio-social');
     const btnSS = document.getElementById('btn-servicio-social');
+    const btnAbrirSSModal = document.getElementById('btn-abrir-ss-modal');
     const btnCerrarSS = document.getElementById('cerrar-modal-ss');
     const btnEntendidoSS = document.getElementById('btn-entendido-ss');
 
-    if (btnSS && modalSS) {
-        btnSS.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (dropdownMenu) dropdownMenu.classList.remove('active');
-            modalSS.classList.add('active');
-        });
-    }
+    const abrirModalSS = (e) => {
+        if (!modalSS) return;
+        e.preventDefault();
+        if (dropdownMenu) dropdownMenu.classList.remove('active');
+        modalSS.classList.add('active');
+    };
 
     const cerrarModalSS = () => {
         if (modalSS) modalSS.classList.remove('active');
     };
 
+    if (btnSS && modalSS) btnSS.addEventListener('click', abrirModalSS);
+    if (btnAbrirSSModal && modalSS) btnAbrirSSModal.addEventListener('click', abrirModalSS);
     if (btnCerrarSS) btnCerrarSS.addEventListener('click', cerrarModalSS);
     if (btnEntendidoSS) btnEntendidoSS.addEventListener('click', cerrarModalSS);
 
@@ -130,7 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    if (btnCerrarVisor) {
+    if (btnCerrarVisor && modalVisor) {
         btnCerrarVisor.addEventListener('click', () => modalVisor.classList.remove('active'));
     }
     if (modalVisor) {
@@ -150,45 +147,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 6. Protección contra Arrastre y Clic Derecho en Imágenes
+    // 6. Evitar arrastre accidental en imágenes
     document.querySelectorAll('img').forEach(img => {
         img.addEventListener('dragstart', (e) => e.preventDefault());
     });
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // 7. Manejo del Modal de Inicio
+    const modalInicio = document.getElementById('modal-inicio');
+    const btnCerrarInicio = document.getElementById('cerrar-modal-inicio');
+    const btnEntendidoInicio = document.getElementById('btn-entendido-inicio');
+    const btnInicioMenu = document.querySelector('.btn-inicio-modal');
+
+    const cerrarInicio = () => {
+        if (modalInicio) modalInicio.classList.remove('active');
+    };
+
+    if (btnCerrarInicio) btnCerrarInicio.addEventListener('click', cerrarInicio);
+    if (btnEntendidoInicio) btnEntendidoInicio.addEventListener('click', cerrarInicio);
+
+    if (modalInicio) {
+        modalInicio.addEventListener('click', (e) => {
+            if (e.target === modalInicio) cerrarInicio();
+        });
+    }
+
+    if (btnInicioMenu && modalInicio) {
+        btnInicioMenu.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalInicio.classList.add('active');
+        });
+    }
 });
-// Manejo del Modal de Inicio
-const modalInicio = document.getElementById('modal-inicio');
-const btnCerrarInicio = document.getElementById('cerrar-modal-inicio');
-const btnEntendidoInicio = document.getElementById('btn-entendido-inicio');
-const btnInicioMenu = document.querySelector('.btn-inicio-modal');
-
-// Función para cerrar modal
-const cerrarInicio = () => {
-    if (modalInicio) modalInicio.classList.remove('active');
-};
-
-// Eventos de cierre
-if (btnCerrarInicio) btnCerrarInicio.addEventListener('click', cerrarInicio);
-if (btnEntendidoInicio) btnEntendidoInicio.addEventListener('click', cerrarInicio);
-
-if (modalInicio) {
-    modalInicio.addEventListener('click', (e) => {
-        if (e.target === modalInicio) cerrarInicio();
-    });
-}
-
-// Reabrir modal si se presiona el botón "Inicio" del menú
-if (btnInicioMenu && modalInicio) {
-    btnInicioMenu.addEventListener('click', (e) => {
-        e.preventDefault();
-        modalInicio.classList.add('active');
-    });
-}
-// Abrir modal de servicio social desde el botón de la sección de trámites
-const btnAbrirSSModal = document.getElementById('btn-abrir-ss-modal');
-if (btnAbrirSSModal && modalSS) {
-    btnAbrirSSModal.addEventListener('click', (e) => {
-        e.preventDefault();
-        modalSS.classList.add('active');
-    });
-}
