@@ -178,3 +178,18 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const banner = document.querySelector(".cierre-anio-banner");
+  const texto = document.querySelector(".cierre-anio-texto");
+  if (!banner || !texto) return;
+
+  const hoy = new Date();
+  const mes = hoy.getMonth(); // 11 = diciembre, 0 = enero
+  const dia = hoy.getDate();
+
+  if (mes === 0 && dia <= 7) {
+    texto.textContent = "¡Feliz Año Nuevo 2027! Arrancamos un nuevo ciclo en CECyTEM Metepec I.";
+  } else if (!(mes === 11 && dia >= 20)) {
+    banner.style.display = "none";
+  }
+});
